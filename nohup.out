@@ -1,0 +1,106 @@
+2026-11-30T22:23:40Z INF Starting tunnel tunnelID=eab89b70-a462-4320-addf-4219f3d53b08
+2026-11-30T22:23:40Z INF Version 2026.11.2 (Checksum 56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf)
+2026-11-30T22:23:40Z INF GOOS: linux, GOVersion: go1.27.4, GoArch: amd64
+2026-11-30T22:23:40Z INF Settings: map[cred-file:/root/.cloudflared/eab89b70-a462-4320-addf-4219f3d53b08.json credentials-file:/root/.cloudflared/eab89b70-a462-4320-addf-4219f3d53b08.json]
+2026-11-30T22:23:40Z INF Autoupdate frequency is set autoupdateFreq=86400000
+2026-11-30T22:23:40Z INF Generated Connector ID: d51c37ab-b7f0-4ea3-a7de-00c0f2c85a6b
+2026-11-30T22:23:40Z INF Initial protocol quic
+2026-11-30T22:23:40Z INF ICMP proxy will use 10.203.82.2 as source for IPv4
+2026-11-30T22:23:40Z INF ICMP proxy will use ::1 in zone lo as source for IPv6
+2026-11-30T22:23:40Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error="Group ID 0 is not between ping group 1 to 0"
+2026-11-30T22:23:40Z WRN ICMP proxy feature is disabled error="cannot create ICMPv4 proxy: Group ID 0 is not between ping group 1 to 0 nor ICMPv6 proxy: socket: permission denied"
+2026-11-30T22:23:40Z INF ICMP proxy will use 10.203.82.2 as source for IPv4
+2026-11-30T22:23:40Z INF ICMP proxy will use ::1 in zone lo as source for IPv6
+2026-11-30T22:23:40Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-11-30T22:23:40Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-11-30T22:23:41Z INF Registered tunnel connection connIndex=0 connection=a243cd49-e1d6-4d5b-88a0-7282d000fbca event=0 ip=198.41.192.67 location=sin09 protocol=quic
+2026-11-30T22:23:41Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.41.200.33
+2026-11-30T22:23:41Z INF Registered tunnel connection connIndex=1 connection=a2de144f-5376-4b6f-9e85-3227dc6f71aa event=0 ip=198.41.200.33 location=sin24 protocol=quic
+2026-11-30T22:23:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=198.41.200.193
+2026-11-30T22:23:42Z INF Registered tunnel connection connIndex=2 connection=54903478-19f9-4808-8233-57bfa35da451 event=0 ip=198.41.200.193 location=sin24 protocol=quic
+2026-11-30T22:23:43Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=198.41.192.37
+2026-11-30T22:23:43Z INF Registered tunnel connection connIndex=3 connection=df50b7b0-771e-47d6-9fc3-6b6885258202 event=0 ip=198.41.192.37 location=sin08 protocol=quic
+2026-11-30T22:23:46Z INF +-------------------------------------------------------------------------------------+
+2026-11-30T22:23:46Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-11-30T22:23:46Z INF +-------------------------------------------------------------------------------------+
+2026-11-30T22:23:46Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-11-30T22:23:46Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-11-30T22:23:46Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-11-30T22:23:46Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-11-30T22:23:46Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-11-30T22:23:46Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-11-30T22:23:46Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-11-30T22:23:46Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-11-30T22:23:46Z INF |                                                                                     |
+2026-11-30T22:23:46Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-11-30T22:23:46Z INF +-------------------------------------------------------------------------------------+
+2026-11-30T22:23:46Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=region1.v2.argotunnel.com
+2026-11-30T22:23:46Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=region2.v2.argotunnel.com
+2026-11-30T22:23:46Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=region1.v2.argotunnel.com
+2026-11-30T22:23:46Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=region2.v2.argotunnel.com
+2026-11-30T22:23:46Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=region1.v2.argotunnel.com
+2026-11-30T22:23:46Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=region2.v2.argotunnel.com
+2026-11-30T22:23:46Z INF precheck component="Cloudflare API" details="API is reachable" run_id=9ce57141-5756-4aed-9acb-652f0caf080a status=pass target=api.cloudflare.com:443
+2026-11-30T22:23:46Z INF precheck complete hard_fail=false run_id=9ce57141-5756-4aed-9acb-652f0caf080a suggested_protocol=quic
+2026-11-30T22:23:54Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 event=1 ingressRule=1 originService=http://127.0.0.1:8040
+2026-11-30T22:23:54Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 dest=https://cim.yuhatine.cyou/ event=0 ip=198.41.192.67 type=http
+2026-11-30T22:23:54Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 event=1 ingressRule=1 originService=http://127.0.0.1:8040
+2026-11-30T22:23:54Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 dest=https://cim.yuhatine.cyou/favicon.ico event=0 ip=198.41.192.67 type=http
+2026-11-30T22:23:58Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 event=1 ingressRule=1 originService=http://127.0.0.1:8040
+2026-11-30T22:23:58Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 dest=https://cim.yuhatine.cyou/ event=0 ip=198.41.192.67 type=http
+2026-11-30T22:23:58Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 event=1 ingressRule=1 originService=http://127.0.0.1:8040
+2026-11-30T22:23:58Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8040: connect: connection refused" connIndex=0 dest=https://cim.yuhatine.cyou/favicon.ico event=0 ip=198.41.192.67 type=http
+2026-12-02T04:43:47Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.192.37
+2026-12-02T04:43:47Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=198.41.192.37
+2026-12-02T04:43:48Z WRN Connection terminated error="datagram manager error: Application error 0x0 (remote)" connIndex=3
+2026-12-02T04:43:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=198.41.192.37
+2026-12-02T04:43:53Z INF Registered tunnel connection connIndex=3 connection=3a4a96f2-e817-4c90-91a6-1f7edfe8c817 event=0 ip=198.41.192.37 location=sin08 protocol=quic
+2026-12-02T05:06:36Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=0 event=0 ip=198.41.192.67
+2026-12-02T05:06:36Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.192.67
+2026-12-02T05:06:36Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-02T05:06:40Z INF Registered tunnel connection connIndex=0 connection=92ebc390-6b38-4a26-b80a-c43460eae054 event=0 ip=198.41.192.67 location=sin09 protocol=quic
+2026-12-02T08:45:17Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2 event=0 ip=198.41.200.193
+2026-12-02T08:45:17Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=198.41.200.193
+2026-12-02T08:45:19Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2
+2026-12-02T08:45:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=198.41.200.193
+2026-12-02T08:45:25Z INF Registered tunnel connection connIndex=2 connection=cdc4d716-2194-48dc-85bf-8a52730dbddb event=0 ip=198.41.200.193 location=sin24 protocol=quic
+2026-12-02T08:57:29Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1 event=0 ip=198.41.200.33
+2026-12-02T08:57:29Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=198.41.200.33
+2026-12-02T08:57:29Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1
+2026-12-02T08:57:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.41.200.33
+2026-12-02T08:57:42Z INF Registered tunnel connection connIndex=1 connection=b1daa18d-21d4-4863-bf4b-c5b91f72d8fc event=0 ip=198.41.200.33 location=sin24 protocol=quic
+2026-12-03T11:13:15Z WRN Serve tunnel error error="datagram manager error: Application error 0x0 (remote)" connIndex=0 event=0 ip=198.41.192.67
+2026-12-03T11:13:15Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.41.192.67
+2026-12-03T11:13:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-03T11:13:18Z INF Registered tunnel connection connIndex=0 connection=6450669e-c073-4035-8f3e-0202636b6c86 event=0 ip=198.41.192.67 location=sin09 protocol=quic
+2026-12-03T11:13:19Z ERR unable to send local configuration error="tunnelrpc/proto/tunnelrpc.capnp:RegistrationServer.updateLocalConfiguration: rpc exception: returned status 503, could not deserialize JSON body"
+2026-12-03T11:19:37Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.192.37
+2026-12-03T11:19:37Z INF Retrying connection in up to 2s connIndex=3 event=0 ip=198.41.192.37
+2026-12-03T11:19:37Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=3
+2026-12-03T11:19:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=198.41.192.37
+2026-12-03T11:19:53Z INF Registered tunnel connection connIndex=3 connection=a082ffbe-02ee-4805-99ed-c10390979b5c event=0 ip=198.41.192.37 location=sin08 protocol=quic
+2026-12-03T12:50:39Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=198.41.200.33
+2026-12-03T12:50:39Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=198.41.200.33
+2026-12-03T12:50:39Z WRN Connection terminated error="datagram manager error: timeout: no recent network activity" connIndex=1
+2026-12-03T12:50:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.41.200.43
+2026-12-03T12:50:54Z INF Registered tunnel connection connIndex=1 connection=f3152a3e-4d59-4d86-ba93-806d1e97d28c event=0 ip=198.41.200.43 location=sin24 protocol=quic
+2026-12-03T14:51:00Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1 event=0 ip=198.41.200.43
+2026-12-03T14:51:00Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=198.41.200.43
+2026-12-03T14:51:01Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=1
+2026-12-03T14:51:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.41.200.43
+2026-12-03T14:51:14Z INF Registered tunnel connection connIndex=1 connection=be87d671-b13f-4631-8429-0a675bf4e4e9 event=0 ip=198.41.200.43 location=sin24 protocol=quic
+2026-12-03T14:57:08Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2 event=0 ip=198.41.200.193
+2026-12-03T14:57:08Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=198.41.200.193
+2026-12-03T14:57:10Z WRN Connection terminated error="accept stream listener error: failed to accept QUIC stream: Application error 0x0 (remote)" connIndex=2
+2026-12-03T14:57:18Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=198.41.200.193
+2026-12-03T14:57:18Z INF Registered tunnel connection connIndex=2 connection=cfd26554-e833-4789-b814-f1f28b0e7cdb event=0 ip=198.41.200.193 location=sin24 protocol=quic
+2026-12-03T17:32:53Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=2 event=0 ip=198.41.200.193
+2026-12-03T17:32:53Z INF Retrying connection in up to 2s connIndex=2 event=0 ip=198.41.200.193
+2026-12-03T17:32:54Z WRN Connection terminated error="datagram manager error: timeout: no recent network activity" connIndex=2
+2026-12-03T17:33:08Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=2 event=0 ip=198.41.200.73
+2026-12-03T17:33:08Z INF Registered tunnel connection connIndex=2 connection=bc3561a9-e4d4-42a9-bb9e-57f48c11c14d event=0 ip=198.41.200.73 location=sin24 protocol=quic
+2026-12-03T22:23:49Z INF cloudflared has been updated version=2026.12.0
+2026-12-03T22:23:49Z ERR Initiating shutdown error="cloudflared has been updated to version 2026.12.0"
+2026-12-03T22:23:49Z INF Metrics server stopped
+2026-12-03T22:23:49Z INF Tunnel server stopped
+cloudflared has been updated to version 2026.12.0

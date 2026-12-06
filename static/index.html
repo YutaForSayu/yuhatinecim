@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuhatine CIM | Free image Uploader/CDN</title>
+<link rel="icon" href="https://cim.yuhatine.cyou/FryvZtE.ico" type="image/x-icon" />
+<style>
+  body { background:#fdfdfd; color:#444; font-family:"menlo","monaco","consolas",monospace; font-size:12px; line-height:1.5; padding:20px; margin:0; }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size:14px; font-weight:bold; margin:0 0 20px 0; border-bottom:1px solid #eee; padding-bottom:10px; }
+  .card { background:#fff; border:1px solid #ddd; padding:20px; margin-bottom:30px; }
+  .info { font-size:10px; color:#666; margin-bottom:15px; }
+  input[type=file] { font-size:11px; }
+  button { padding:5px 12px; border:1px solid #bbb; background:#eee; cursor:pointer; font-family:inherit; font-size:11px; }
+  button:hover { background:#e2e2e2; }
+  #pg { margin-top:15px; font-weight:bold; color:#666; }
+  #res { display:none; margin-top:20px; border-top:1px dashed #ccc; padding-top:20px; }
+  .res-wrap { background:#f8f9fa; padding:12px; border-radius:4px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px; position:relative; }
+  .res-link { font-size:13px; font-weight:bold; color:#0066cc; text-decoration:none; word-break:break-all; line-height:1.4; flex:1; }
+  .meta { font-size:10px; color:#999; margin-top:10px; word-break:break-all; }
+  .meta div { margin-bottom: 3px; }
+  .preview { margin-top:15px; border:1px solid #eee; background:#fff; padding:5px; max-width:100%; display:inline-block; }
+  .preview img { max-width:100%; height:auto; display:block; }
+  .tag { color:#888; font-weight:bold; display:block; margin-top:25px; font-size:10px; text-transform:uppercase; }
+  .code-block { position:relative; background:#fff; border:1px solid #ddd; margin:8px 0; }
+  .code-scroll { overflow-x:auto; padding:15px; white-space:pre; }
+  code { color:#333; font-size:11px; }
+  .copy-area { position:absolute; top:10px; right:10px; display:flex; align-items:center; z-index:100; }
+  .hint { font-size:9px; color:#008800; margin-right:5px; opacity:0; transition:0.2s; pointer-events:none; }
+  .copy-btn { background:rgba(255,255,255,0.9); border:1px solid #ddd; cursor:pointer; padding:4px; border-radius:3px; display:flex; align-items:center; justify-content:center; }
+  .copy-btn svg { width:14px; height:14px; stroke:#999; stroke-width:2; fill:none; }
+  footer { text-align:center; font-size:10px; color:#aaa; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="container">
+	<h1>Yuhatine CIM · Image upload</h1>
+
+  <div class="card">
+    <div class="info">Max file size: 5MB. Format: image/*</div>
+    <div style="margin-bottom:15px">
+      <label>File:</label><br>
+      <input type="file" id="f" accept="image/*">
+      <button onclick="up()">Upload</button>
+    </div>
+    <div id="pg">0%</div>
+
+    <div id="res">
+      <div class="res-wrap">
+        <a id="res-l" class="res-link" target="_blank" rel="noopener"></a>
+        <div class="copy-area" style="position:static;">
+          <span class="hint">Copied</span>
+          <button class="copy-btn" onclick="cpVal('res-l')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="meta">
+        <div>ID: <span id="res-id"></span></div>
+        <div>Date: <span id="res-date"></span></div>
+        <div>Size: <span id="res-size"></span></div>
+      </div>
+      <div class="res-wrap" style="margin-top:8px;">
+        <span style="font-size:11px;color:#888;white-space:nowrap;">SHA-256 SUM:&nbsp;</span>
+        <span id="res-sha" class="res-link" style="font-size:11px;font-weight:normal;color:#333;"></span>
+        <div class="copy-area" style="position:static;">
+          <span class="hint">Copied</span>
+          <button class="copy-btn" onclick="cpVal('res-sha')">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Preview sengaja embed LINK RAW (?raw) supaya langsung tampil sebagai gambar,
+           sedangkan link yang ditampilkan/disalin di atas tetap link VIEWER. -->
+      <div class="preview" id="res-preview" style="display:none;">
+        <img id="res-i">
+      </div>
+    </div>
+  </div>
+
+  <span class="tag">Example Response</span>
+  <div class="code-block"><div class="code-scroll"><code>{
+  "success": true,
+  "file_id": "qrcEaSk",
+  "date": "2026-12-06T05:25:36.371Z",
+  "url": "https://cim.yuhatine.cyou/qrcEaSk.jpg",
+  "size": "12.76 kb",
+  "sha256": "2d6628e2ca55e15768d711757990eaa17d17a05a4dffeb8b71ccf66183e4dfea"
+}</code></div></div>
+
+  <span class="tag">cURL</span>
+  <div class="code-block">
+    <div class="copy-area">
+      <span class="hint">Copied</span>
+      <button class="copy-btn" onclick="cp(this)">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
+    <div class="code-scroll"><code>curl -i -F file=@image.png https://cim.yuhatine.cyou</code></div>
+  </div>
+
+  <span class="tag">javascript fetch</span>
+  <div class="code-block">
+    <div class="copy-area">
+      <span class="hint">Copied</span>
+      <button class="copy-btn" onclick="cp(this)">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
+    <div class="code-scroll"><code>const fd = new FormData();
+fd.append('image', fileInput.files[0]);
+
+const res = await fetch('https://cim.yuhatine.cyou/upload', {
+  method: 'POST',
+  body: fd
+});
+console.log(await res.json());</code></div>
+  </div>
+
+  <span class="tag">python requests</span>
+  <div class="code-block">
+    <div class="copy-area">
+      <span class="hint">Copied</span>
+      <button class="copy-btn" onclick="cp(this)">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
+    <div class="code-scroll"><code>import requests
+import json
+
+files = {'image': open('file.jpg', 'rb')}
+r = requests.post('https://cim.yuhatine.cyou/upload', files=files)
+print(json.dumps(r.json(), indent=2))</code></div>
+  </div>
+
+  <footer>Yuhatine CIM · Powered by <a href="https://wa.me/message/H4ETVEWCJFXZO1" target="_blank">Yuhatine</a></footer>
+</div>
+
+<script>
+  function cp(btn) {
+    const text = btn.parentElement.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(text);
+    const hint = btn.parentElement.querySelector('.hint');
+    hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 800);
+  }
+  function cpVal(id) {
+    navigator.clipboard.writeText(document.getElementById(id).innerText);
+    const hint = document.getElementById(id).parentElement.querySelector('.hint');
+    hint.style.opacity = '1'; setTimeout(() => hint.style.opacity = '0', 800);
+  }
+
+  const MAX_UPLOAD_MB = 5;
+
+  function up() {
+    const f = document.getElementById('f').files[0];
+    if (!f) return;
+    if (!f.type || !f.type.startsWith('image/')) { alert('Only image files are (image/*) are permitted'); return; }
+    if (f.size > MAX_UPLOAD_MB * 1024 * 1024) { alert('File too large (max ' + MAX_UPLOAD_MB + 'MB)'); return; }
+
+    const fd = new FormData();
+    fd.append('image', f);
+
+    const xhr = new XMLHttpRequest();
+    xhr.upload.onprogress = e => {
+      if (e.lengthComputable) document.getElementById('pg').innerText = Math.round((e.loaded / e.total) * 100) + '%';
+    };
+    xhr.onload = () => {
+      let d;
+      try { d = JSON.parse(xhr.responseText); } catch (e) { alert('Invalid server response'); return; }
+      if (d.success) {
+        const viewerUrl = d.url;
+        const rawUrl = d.url + '?raw';
+
+        document.getElementById('res').style.display = 'block';
+        document.getElementById('res-l').innerText = viewerUrl;
+        document.getElementById('res-l').href = viewerUrl;
+        document.getElementById('res-id').innerText = d.file_id;
+        document.getElementById('res-date').innerText = d.date;
+        document.getElementById('res-size').innerText = d.size;
+        document.getElementById('res-sha').innerText = d.sha256;
+
+        const previewEl = document.getElementById('res-preview');
+        document.getElementById('res-i').src = rawUrl;
+        previewEl.style.display = 'inline-block';
+      } else {
+        alert(d.error || 'Upload failed');
+      }
+    };
+    xhr.onerror = () => alert('Upload failed, check your connections.');
+    xhr.open('POST', '/upload');
+    xhr.send(fd);
+    document.getElementById('pg').innerText = '0%';
+  }
+</script>
+</body>
+</html>
